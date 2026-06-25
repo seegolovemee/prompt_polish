@@ -1,0 +1,162 @@
+/* content.css — 注入卡片的样式。前缀 ppolish- 避免与宿主页面冲突。 */
+
+.ppolish-card {
+  position: fixed;
+  z-index: 2147483000;
+  width: 420px;
+  max-width: 92vw;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #1b1b2b;
+  border: 1px solid #e6e6f0;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(28, 27, 51, 0.16), 0 2px 6px rgba(28, 27, 51, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 14px 14px 12px;
+  animation: ppolish-in 0.16s ease-out;
+}
+
+@keyframes ppolish-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ppolish-card { animation: none; }
+}
+
+.ppolish-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.ppolish-eyebrow {
+  position: relative;
+  padding-left: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5b5bd6;
+}
+.ppolish-eyebrow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #5b5bd6;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.ppolish-x {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  color: #9a9ab0;
+  padding: 0 2px;
+  border-radius: 6px;
+}
+.ppolish-x:hover { color: #1b1b2b; background: #f0f0f6; }
+
+.ppolish-reason {
+  font-size: 12.5px;
+  color: #6b6b80;
+  margin-bottom: 8px;
+}
+
+.ppolish-body { margin-bottom: 12px; }
+
+.ppolish-text {
+  background: #f6f6fb;
+  border: 1px solid #ececf4;
+  border-radius: 10px;
+  padding: 10px 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow-y: auto;
+  color: #25253a;
+}
+
+.ppolish-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ppolish-btn {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.12s, border-color 0.12s;
+}
+.ppolish-primary { background: #5b5bd6; color: #fff; }
+.ppolish-primary:hover { background: #4a4ac4; }
+.ppolish-ghost { background: #fff; color: #4a4a5e; border-color: #dcdce8; }
+.ppolish-ghost:hover { background: #f4f4fa; }
+
+.ppolish-error { color: #b4232a; font-size: 13px; }
+.ppolish-hint { color: #8a8a9e; font-size: 12px; margin-top: 4px; }
+
+/* loading */
+.ppolish-loading { display: flex; align-items: center; gap: 5px; padding: 4px 0; }
+.ppolish-loading-text { color: #8a8a9e; font-size: 13px; margin-left: 6px; }
+.ppolish-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #5b5bd6; opacity: 0.4;
+  animation: ppolish-pulse 1.1s infinite ease-in-out;
+}
+.ppolish-dot:nth-child(2) { animation-delay: 0.18s; }
+.ppolish-dot:nth-child(3) { animation-delay: 0.36s; }
+@keyframes ppolish-pulse {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); }
+  40% { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ppolish-dot { animation: none; opacity: 0.6; }
+}
+
+/* 暗色页面下让卡片仍然清晰(卡片本身保持浅色,确保对比度) */
+
+/* 选中文字后浮出的小按钮 */
+.ppolish-mini {
+  position: fixed;
+  z-index: 2147483001;
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px 5px 8px;
+  background: #5b5bd6;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(28, 27, 51, 0.28);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1;
+  animation: ppolish-in 0.12s ease-out;
+}
+.ppolish-mini:hover { background: #4a4ac4; }
+.ppolish-mini-spark {
+  width: 11px; height: 11px; flex: none;
+  background: #fff;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) { .ppolish-mini { animation: none; } }
